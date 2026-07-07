@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smart Bharat – AI-Powered Civic Companion
 
-## Getting Started
+**Smart Bharat – AI-Powered Civic Companion** is a generative AI-enabled civic services platform that simplifies citizen-state interactions. It helps Indian citizens understand complex government services, prepare required documentation, and file and track public complaints.
 
-First, run the development server:
+---
 
+## 🏛️ Chosen Vertical
+**Smart Bharat Civic Services Vertical** (Digital Public Infrastructure & E-Governance)
+
+---
+
+## 💡 Approach and Logic
+The platform combines three core modules to create a seamless, cohesive pipeline that guides citizens from information lookup to problem resolution:
+
+1. **AI Civic Companion**: Explains civic processes in simple terms, lists document requirements, and provides step-by-step assistance in the user's preferred language (English / Hindi).
+2. **Find a Service & Interactive Checklists**: Offers a catalog of the 8 most common public services. When a citizen asks the AI or browses a service, they get a checklist. They can tick off documents as they prepare them, bridging the gap between "what is required" and "am I ready to apply?".
+3. **Report an Issue & Track Complaint**: If a service fails or a municipal problem arises (e.g. potholes, streetlights), the citizen submits a local issue. The app records it, tracks its lifecycle, and lets them simulated-cycle the status (Pending ➔ In Progress ➔ Resolved), showing how an integrated civic reporting system responds in real time.
+
+By placing AI assistance, checklist management, and complaint filing under a single unified dashboard, citizens avoid navigating multiple confusing portals.
+
+---
+
+## ⚙️ How the Solution Works
+- **Next.js 14 App Router Frontend**: A fast, responsive, and mobile-friendly Single-Page Application (SPA) designed with a premium, national-themed dark aesthetic.
+- **Gemini 2.5 Flash API**: Powering the AI Companion. Accessed via a secure server-side Next.js route (`/api/chat`) to protect API keys. System instructions are dynamically tailored to Indian civic contexts, translating outputs natively.
+- **Client-Side State & localStorage**: Document checklists and complaint reports persist locally in the user's browser, eliminating database lag and maintaining state across reloads.
+- **Vercel Native Deployment**: Ready for zero-config deployment on Vercel with serverless API route handlers.
+
+---
+
+## 📌 Assumptions Made
+- **Local Persistence**: `localStorage` is used instead of a relational database for complaint tracking to keep the client setup fast and serverless.
+- **Status Lifecycle Simulation**: A "Cycle Status" trigger is provided for complaints to simulate progress tracking from municipality departments.
+- **Hardcoded Catalog**: Service lists and document types represent UIDAI, Income Tax Dept, MEA, and state guidelines, but are hardcoded for speed and stability.
+
+---
+
+## 🛠️ Tech Stack
+- **Core Framework**: [Next.js 14](https://nextjs.org/) (App Router & React 18)
+- **Styling**: [Tailwind CSS v3](https://tailwindcss.com/)
+- **AI Core**: [Google Generative AI SDK](https://www.npmjs.com/package/@google/generative-ai) (`gemini-2.5-flash`)
+- **Icons**: [Lucide React](https://lucide.dev/)
+
+---
+
+## 🚀 Setup Instructions
+
+### 1. Clone and Navigate
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/vishakhakumari394-blip/smart_bharat_civic.git
+cd smart_bharat_civic
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Configure Environment Variables
+Create a `.env.local` file in the root directory:
+```bash
+touch .env.local
+```
+Add your Google AI Studio API Key and select the model:
+```env
+GEMINI_API_KEY=your_google_studio_api_key_here
+GEMINI_MODEL=gemini-2.5-flash
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Install Dependencies
+```bash
+npm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. Run Development Server
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 5. Build for Production
+```bash
+npm run build
+```
