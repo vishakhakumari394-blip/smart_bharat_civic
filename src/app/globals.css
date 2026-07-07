@@ -3,25 +3,109 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --foreground: #0f172a;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Force dark-ish theme by default or allow system preference. Let's make the app look extremely premium with a deep dark indigo-navy background by default, which works beautifully with neon saffron and green accents */
+.dark, :root {
+  --background: #08091a;
+  --foreground: #f8fafc;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* Custom glassy container card styling */
+.glass-panel {
+  background: rgba(13, 14, 46, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Typing loading indicator animations */
+@keyframes bounce-slow {
+  0%, 100% {
+    transform: translateY(0);
   }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.dot-1 {
+  animation: bounce-slow 1s infinite 0.1s;
+}
+.dot-2 {
+  animation: bounce-slow 1s infinite 0.2s;
+}
+.dot-3 {
+  animation: bounce-slow 1s infinite 0.3s;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Form validation styles using :user-invalid and :user-valid */
+input:user-invalid,
+textarea:user-invalid,
+select:user-invalid {
+  border-color: #ef4444; /* red-500 */
+  background-color: rgba(239, 68, 68, 0.05);
+}
+
+input:user-valid,
+textarea:user-valid,
+select:user-valid {
+  border-color: #10b981; /* emerald-500 */
+  background-color: rgba(16, 185, 129, 0.02);
+}
+
+/* Sibling display logic for error messages */
+.error-msg {
+  display: none;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+input:user-invalid + .error-msg,
+textarea:user-invalid + .error-msg,
+select:user-invalid + .error-msg {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
