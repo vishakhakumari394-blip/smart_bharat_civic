@@ -276,6 +276,93 @@ const issueCategories = {
   ]
 };
 
+// Simple Markdown Renderer for Bullet Lists, Numbered Lists, and Bold Text
+const renderMarkdown = (text: string) => {
+  if (!text) return null;
+
+  const lines = text.split("\n");
+  const result: React.ReactNode[] = [];
+  let currentList: React.ReactNode[] = [];
+  let listType: "ul" | "ol" | null = null;
+  let listKey = 0;
+
+  const parseInline = (lineText: string) => {
+    // Regex matching **bold text**
+    const parts = lineText.split(/\*\*([^*]+)\*\*/g);
+    return parts.map((part, i) => {
+      if (i % 2 === 1) {
+        return <strong key={i} className="font-extrabold text-brand-saffron-100">{part}</strong>;
+      }
+      return part;
+    });
+  };
+
+  const flushList = () => {
+    if (currentList.length > 0) {
+      const key = `list-${listKey++}`;
+      if (listType === "ul") {
+        result.push(
+          <ul key={key} className="list-disc pl-5 my-1.5 space-y-1 text-slate-300">
+            {currentList}
+          </ul>
+        );
+      } else if (listType === "ol") {
+        result.push(
+          <ol key={key} className="list-decimal pl-5 my-1.5 space-y-1 text-slate-300">
+            {currentList}
+          </ol>
+        );
+      }
+      currentList = [];
+      listType = null;
+    }
+  };
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    const bulletMatch = line.match(/^(\s*)[*\-•]\s+(.*)$/);
+    const numberMatch = line.match(/^(\s*)\d+\.\s+(.*)$/);
+
+    if (bulletMatch) {
+      if (listType !== "ul") {
+        flushList();
+        listType = "ul";
+      }
+      currentList.push(
+        <li key={`li-${i}`} className="text-xs sm:text-sm">
+          {parseInline(bulletMatch[2])}
+        </li>
+      );
+    } else if (numberMatch) {
+      if (listType !== "ol") {
+        flushList();
+        listType = "ol";
+      }
+      currentList.push(
+        <li key={`li-${i}`} className="text-xs sm:text-sm">
+          {parseInline(numberMatch[2])}
+        </li>
+      );
+    } else {
+      flushList();
+      if (trimmed === "") {
+        result.push(<div key={`spacer-${i}`} className="h-2" />);
+      } else {
+        result.push(
+          <p key={`p-${i}`} className="text-xs sm:text-sm text-slate-200 leading-relaxed mb-1">
+            {parseInline(line)}
+          </p>
+        );
+      }
+    }
+  }
+  flushList();
+
+  return result;
+};
+
 export default function Home() {
   // App states
   const [language, setLanguage] = useState<"en" | "hi">("en");
@@ -656,13 +743,13 @@ export default function Home() {
                       )}
                     </div>
                     <div
-                      className={`text-sm rounded-2xl p-3.5 shadow-md leading-relaxed whitespace-pre-wrap ${
+                      className={`text-sm rounded-2xl p-3.5 shadow-md leading-relaxed ${
                         msg.role === "user"
-                          ? "bg-brand-green-600/90 text-white rounded-tr-none font-medium"
-                          : "bg-[#141838] border border-white/[0.05] text-slate-100 rounded-tl-none markdown"
+                          ? "bg-brand-green-600/90 text-white rounded-tr-none font-medium whitespace-pre-wrap"
+                          : "bg-[#141838] border border-white/[0.05] text-slate-100 rounded-tl-none markdown space-y-1.5"
                       }`}
                     >
-                      {msg.content}
+                      {msg.role === "user" ? msg.content : renderMarkdown(msg.content)}
                     </div>
                   </div>
                 ))}

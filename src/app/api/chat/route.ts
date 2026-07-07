@@ -49,7 +49,7 @@ Language Constraint:
       model: modelName,
       systemInstruction: systemInstruction,
       generationConfig: {
-        maxOutputTokens: 400,
+        maxOutputTokens: 1024,
         temperature: 0.7,
       },
     });
